@@ -145,7 +145,8 @@ public static class PersonalityStore
                 if (File.Exists(NotesPath)) File.Delete(NotesPath);
                 if (File.Exists(JournalPath)) File.Delete(JournalPath);
             }
-            return "Forgot what I had learned about how you talk, and cleared the request journal.";
+            DiaryStore.Clear();
+            return "Forgot what I had learned about how you talk, and cleared the request journal and my diary.";
         }
         catch (Exception ex) { return $"Could not clear it: {ex.Message}"; }
     }

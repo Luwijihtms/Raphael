@@ -10,13 +10,12 @@ Raphael from *That Time I Got Reincarnated as a Slime*: Jarvis' role as an ever-
 wired into your PC, spoken in the Great Sage's flat, analytical, third-person-status-report manner.
 
 ## See it in action
-| | |
+| Idle | Speaking |
 |---|---|
-| ![Raphael's orb, speaking](docs/screenshots/orb-speaking.jpg) | ![Raphael's orb, idle](docs/screenshots/orb-idle.jpg) |
-| ![A live subtitle from a real session](docs/screenshots/subtitle-greeting.jpg) | |
+| ![Raphael's window at rest](docs/screenshots/window-idle.jpg) | ![Raphael's window while she speaks](docs/screenshots/window-speaking.jpg) |
 
-Screenshots from a real running session: the orb overlay (idle and mid-speech) and a live subtitle,
-captured while she was actually up and answering.
+Her replies (English with the Japanese she speaks), her portrait, the typing box and the orb. The text shown is sample text from
+`Raphael.exe --ui-preview`.
 
 ## Requirements
 - Windows 10/11
@@ -280,6 +279,13 @@ another app; to close Raphael herself, use "power off" below.
 Saying or typing "power off" (or "Raphael, please power down") makes her say a short farewell and close herself. It works
 from the console, the microphone and the phone, and needs no Gemini call. Other wordings ("shut yourself down", "goodbye")
 go through a `power_off` tool. It closes Raphael only, never the computer. Typing `exit` closes her silently.
+
+## Her identity and diary
+- **Identity:** `%LOCALAPPDATA%\Raphael\identity.txt` says who she is (temperament, likes, dislikes, how she holds opinions). It is
+  created on first use; edit it to shape her, or delete it to get the original back.
+- **Diary:** after about 8 exchanges (at least 3 hours apart), or once a new day starts, one extra Gemini request turns what you
+  talked about into one to three entries in her own words (`diary.txt`). Opinions and promises of her own are kept for good (`self.txt`), and she is told how long you were away. The latest 14 entries are part of her instructions, so she remembers
+  earlier days. "Forget what you've learned about me" clears it; `RAPHAEL_LEARN=off` stops new entries. You can read and edit the file.
 
 ## The window
 Raphael opens a window in four parts instead of a console:

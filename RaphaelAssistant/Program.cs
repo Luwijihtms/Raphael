@@ -771,7 +771,8 @@ public static class Program
             voice.SetThinking(true);
             var raw = await RunAsync(llm, prepared, audio, audioMime, allowShell: false);
             var (heard, ja, en) = ParseBilingual(raw);
-            if (heard != null) { Console.WriteLine($"[heard] {heard}"); ChatWindow.AddUser(heard, "phone"); }
+            if (heard != null) { Console.WriteLine($"[heard] {heard}"); if (audio != null) ChatWindow.AddUser(heard, "phone"); }
+            DiaryStore.Record(heard ?? text, en);
             Console.WriteLine($"[Raphael] {ja}");
             var speech = voice.SayAsync(ja, en);
             if (ShutdownRequested.Task.IsCompleted) await speech; // she asked to power off: finish the goodbye first
@@ -810,7 +811,8 @@ public static class Program
             voice.SetThinking(true);
             var text = await RunAsync(llm, prepared, audio, "audio/wav", allowShell: true);
             var (heard, ja, en) = ParseBilingual(text);
-            if (heard != null) { Console.WriteLine($"[heard] {heard}"); ChatWindow.AddUser(heard, "voice"); }
+            if (heard != null) { Console.WriteLine($"[heard] {heard}"); if (audio != null) ChatWindow.AddUser(heard, "voice"); }
+            DiaryStore.Record(heard ?? userText, en);
             Console.WriteLine($"[Raphael] {ja}");
             var speech = voice.SayAsync(ja, en);
             if (ShutdownRequested.Task.IsCompleted) await speech; // she asked to power off: finish the goodbye first
@@ -874,6 +876,8 @@ public static class Program
         _ = Task.Run(async () =>
         {
             try { if (await PersonalityStore.MaybeUpdateAsync(llm.SideQuestionAsync)) Console.WriteLine("[learned] updated her notes on how you talk to her."); }
+            catch { }
+            try { if (await DiaryStore.MaybeWriteAsync(llm.SideQuestionAsync)) Console.WriteLine("[diary] wrote a new entry."); }
             catch { }
         });
     }
